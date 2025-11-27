@@ -1,4 +1,4 @@
-# Contrato: init(vals), step() -> {"a": int, "b": int, "swap": bool, "done": bool}
+# Selection Sort By Thiago Ravelo
 
 items = []
 n = 0
@@ -17,12 +17,32 @@ def init(vals):
     fase = "buscar"
 
 def step():
-    # TODO:
-    # - Fase "buscar": comparar j con min_idx, actualizar min_idx, avanzar j.
-    #   Devolver {"a": min_idx, "b": j_actual, "swap": False, "done": False}.
-    #   Al terminar el barrido, pasar a fase "swap".
-    # - Fase "swap": si min_idx != i, hacer ese único swap y devolverlo.
-    #   Luego avanzar i, reiniciar j=i+1 y min_idx=i, volver a "buscar".
-    #
-    # Cuando i llegue al final, devolvé {"done": True}.
-    return {"done": True}
+    global items, n, i, j, min_idx, fase
+    
+     # FASE BUSCAR
+    if fase == "buscar":
+        if j >= n:
+            fase = "swap"
+            return {"a": min_idx, "b": j-1, "swap": False, "done": False}
+        b=j
+        if items[j] < items[min_idx]:
+            min_idx = j
+        j += 1
+        return {"a": min_idx, "b": b, "swap": False, "done": False}
+    
+    # FASE SWAP
+    if fase == "swap":
+        swap=min_idx != i
+        if swap:
+            items[i], items[min_idx] = items[min_idx], items[i]
+        a=i
+        b=min_idx
+        i+=1
+        if i >= n-1:
+            return {"a": a, "b": b, "swap": swap, "done": True}
+    
+        j = i + 1
+        min_idx = i
+        fase = "buscar"
+
+        return {"a": a, "b": b, "swap": swap, "done": False}
